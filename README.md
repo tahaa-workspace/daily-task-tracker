@@ -4,7 +4,7 @@ A simple React Native (Expo) mobile app for viewing, adding, and completing dail
 
 ## Features Implemented
 
-- **Task list with mock async loading:** Displays 4 sample tasks loaded via `fetchMockTasks` (`JSON.parse` after an 800ms delay) with `Pending` / `Completed` status.
+- **Task list with mock async loading:** Displays 4 sample tasks loaded via `fetchMockTasks` (returning a shallow copy of `MOCK_TASKS` after an 800ms delay) with `Pending` / `Completed` status.
 - **Loading, error & retry states:** Shows an `ActivityIndicator` while loading, an error message with a **Retry** button on failure, and a **Test Error & Retry** button to trigger and demonstrate the error flow live.
 - **Add task with validation:** Title `TextInput` and **Add** button. Rejects empty and whitespace-only titles with clear feedback (`Task title cannot be empty.`). Valid tasks are added to the top of the list as `Pending`.
 - **Update & undo status:** Each task card has a **Complete** / **Undo** button (`TaskItem` reusable component) that immediately toggles status and updates live **Pending** and **Completed** counts.
@@ -60,6 +60,6 @@ AI assistance was used for debugging and targeted code review while keeping the 
 ## Known Limitations / What Remains
 
 - **Test Error & Retry helper:** Included strictly so the mock error/retry state can be triggered easily without editing code during a live demo.
-- **Retry resets in-memory changes:** Clicking **Retry** reloads `MOCK_TASKS_JSON`, resetting newly added/toggled tasks back to the original 4.
+- **Retry resets in-memory changes:** Clicking **Retry** reloads `MOCK_TASKS`, resetting newly added/toggled tasks back to the original 4.
 - **No persistence:** Tasks live in React state only (no backend or AsyncStorage, per assessment scope).
 - **Submission checklist:** Add a screenshot or short demo recording and zip the project excluding `node_modules` and `.expo`.

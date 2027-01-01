@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   FlatList,
   Pressable,
-  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -11,18 +10,18 @@ import {
 } from "react-native";
 import TaskItem from "./components/TaskItem";
 
-const MOCK_TASKS_JSON = JSON.stringify([
+const MOCK_TASKS = [
   { id: '1', title: 'Buy groceries', status: 'Pending' },
   { id: '2', title: 'Walk the dog', status: 'Completed' },
   { id: '3', title: 'Do laundry', status: 'Pending' },
   { id: '4', title: 'Sync with QA on login bug', status: 'Pending' },
-]);
+];
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const fetchMockTasks = async () => {
   await delay(800);
-  return JSON.parse(MOCK_TASKS_JSON);
+  return MOCK_TASKS.map((task) => ({ ...task }));
 };
 export default function App() {
   const [tasks, setTasks] = useState([]);
